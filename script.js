@@ -1,126 +1,135 @@
-// ==================== DATA FOR ALL 5 MOODS ====================
+// ==================== STORY DATA FOR ALL 5 MOODS ====================
 const MOODS = [
   {
     id: "happy",
     name: "Happy",
     emoji: "😊",
+    caption: "Chapter I: Golden Light — Sunbeams break through the blossoms; warmth fills the hill.",
     activities: [
-      { id: "h1", icon: "🧘", title: "Box Breathing", minutes: 5, tip: "Inhale 4s, hold 4s, exhale 4s, hold 4s. Keep it light and steady." },
-      { id: "h2", icon: "🚶", title: "Mindful Walk", minutes: 10, tip: "Walk slowly and notice three bright things around you." },
-      { id: "h3", icon: "🙆", title: "Quick Stretch", minutes: 5, tip: "Reach overhead, roll your shoulders, and shake out your arms." },
-      { id: "h4", icon: "📸", title: "Golden Photo", minutes: 5, tip: "Capture one small detail that makes you smile right now." },
-      { id: "h5", icon: "📝", title: "Write 3 Wins", minutes: 4, tip: "List three good moments from today to savor later." },
-      { id: "h6", icon: "💬", title: "Send a Compliment", minutes: 3, tip: "Text someone you appreciate and share your good energy." }
+      { id: "h1", icon: "📸", title: "Golden Photo", time: "5m" },
+      { id: "h2", icon: "🚶", title: "Sunny Walk", time: "10m" },
+      { id: "h3", icon: "💬", title: "Send Kind Text", time: "3m" },
+      { id: "h4", icon: "📝", title: "Write 3 Wins", time: "5m" },
+      { id: "h5", icon: "🎨", title: "Playful Doodle", time: "10m" },
+      { id: "h6", icon: "🍪", title: "Make a Treat", time: "15m" }
     ],
     music: [
       { id: "hm1", icon: "🎸", title: "Acoustic Indie", sound: "acoustic" },
-      { id: "hm2", icon: "🎧", title: "Upbeat Lo-fi", sound: "lofi_up" },
-      { id: "hm3", icon: "🎹", title: "Soft Piano", sound: "piano_bright" },
-      { id: "hm4", icon: "🎺", title: "Jazz Hop", sound: "jazz" },
-      { id: "hm5", icon: "🌴", title: "Tropical Breeze", sound: "tropical" },
-      { id: "hm6", icon: "🥁", title: "Disco Groove", sound: "disco" }
+      { id: "hm2", icon: "🎧", title: "Upbeat Pop", sound: "upbeat_pop" },
+      { id: "hm3", icon: "🎹", title: "Soft Piano", sound: "piano_soft" },
+      { id: "hm4", icon: "🎺", title: "Jazz Hop", sound: "lofi_chill" },
+      { id: "hm5", icon: "🌴", title: "Tropical Breeze", sound: "upbeat_pop" },
+      { id: "hm6", icon: "🎻", title: "Gentle Strings", sound: "strings" }
     ]
   },
   {
     id: "calm",
     name: "Calm",
     emoji: "😌",
+    caption: "Chapter II: Still Waters — A cool breeze settles; nothing needs to be rushed.",
     activities: [
-      { id: "c1", icon: "🍵", title: "Warm Tea Pause", minutes: 5, tip: "Sip slowly away from screens and enjoy the warmth." },
-      { id: "c2", icon: "📖", title: "Read a Chapter", minutes: 15, tip: "Settle into a comfortable spot and read at an easy pace." },
-      { id: "c3", icon: "🪟", title: "Sky Watching", minutes: 5, tip: "Rest your eyes on the horizon and follow the clouds." },
-      { id: "c4", icon: "🧘", title: "Gentle Stretch", minutes: 7, tip: "Release your neck, jaw, and shoulders with slow breaths." },
-      { id: "c5", icon: "📓", title: "Slow Journal", minutes: 10, tip: "Write a few honest lines about what feels peaceful today." },
-      { id: "c6", icon: "🪴", title: "Tidy One Corner", minutes: 8, tip: "Clear one small spot slowly to keep your space light." }
+      { id: "c1", icon: "🍵", title: "Warm Tea Pause", time: "5m" },
+      { id: "c2", icon: "📖", title: "Read a Chapter", time: "15m" },
+      { id: "c3", icon: "🪟", title: "Sky Watching", time: "5m" },
+      { id: "c4", icon: "🧘", title: "Slow Stretch", time: "7m" },
+      { id: "c5", icon: "📓", title: "Quiet Journal", time: "10m" },
+      { id: "c6", icon: "🪴", title: "Tidy One Corner", time: "8m" }
     ],
     music: [
       { id: "cm1", icon: "🌧️", title: "Rain & Piano", sound: "rain_piano" },
-      { id: "cm2", icon: "🎧", title: "Chill Lo-fi", sound: "lofi_calm" },
+      { id: "cm2", icon: "🎧", title: "Chill Lo-fi", sound: "lofi_chill" },
       { id: "cm3", icon: "🌊", title: "Ocean Waves", sound: "ocean" },
-      { id: "cm4", icon: "🎻", title: "Soft Strings", sound: "strings" },
-      { id: "cm5", icon: "🪕", title: "Warm Folk", sound: "acoustic" },
-      { id: "cm6", icon: "🎷", title: "Café Jazz", sound: "jazz" }
+      { id: "cm4", icon: "🪕", title: "Soft Folk", sound: "acoustic" },
+      { id: "cm5", icon: "🌲", title: "Forest Ambient", sound: "brown_noise" },
+      { id: "cm6", icon: "🎻", title: "Gentle Strings", sound: "strings" }
     ]
   },
   {
     id: "energetic",
     name: "Energetic",
     emoji: "⚡",
+    caption: "Chapter III: Rising Wind — Sparks in the air; turn this momentum into motion.",
     activities: [
-      { id: "e1", icon: "🏃", title: "Brisk Walk", minutes: 12, tip: "Step out at a brisk pace and let the breeze reset your mind." },
-      { id: "e2", icon: "🚀", title: "Power Sprint", minutes: 20, tip: "Pick one tough task and give it focused momentum." },
-      { id: "e3", icon: "🤸", title: "Jump & Stretch", minutes: 5, tip: "Do 20 light jumps followed by a full-body stretch." },
-      { id: "e4", icon: "💡", title: "5 Bold Ideas", minutes: 8, tip: "Jot down five exciting ideas without filtering yourself." },
-      { id: "e5", icon: "🧹", title: "Power Tidy", minutes: 10, tip: "Race the timer to reset your desk or room." },
-      { id: "e6", icon: "📞", title: "Call a Friend", minutes: 10, tip: "Catch up with someone while your energy is high." }
+      { id: "e1", icon: "🏃", title: "Brisk Walk", time: "12m" },
+      { id: "e2", icon: "🚀", title: "Power Sprint", time: "20m" },
+      { id: "e3", icon: "🤸", title: "Jump & Stretch", time: "5m" },
+      { id: "e4", icon: "💡", title: "5 Bold Ideas", time: "8m" },
+      { id: "e5", icon: "🧹", title: "Power Tidy", time: "10m" },
+      { id: "e6", icon: "📞", title: "Call a Friend", time: "10m" }
     ],
     music: [
       { id: "em1", icon: "⚡", title: "Electronic Pulse", sound: "electronic" },
-      { id: "em2", icon: "🎸", title: "Alt Rock Riff", sound: "rock" },
-      { id: "em3", icon: "🎧", title: "Synthwave Run", sound: "synthwave" },
-      { id: "em4", icon: "🥁", title: "Dance Beat", sound: "disco" },
-      { id: "em5", icon: "🔥", title: "Upbeat Tempo", sound: "lofi_up" },
-      { id: "em6", icon: "🎺", title: "Funk Brass", sound: "tropical" }
+      { id: "em2", icon: "🎧", title: "Synthwave Run", sound: "synthwave" },
+      { id: "em3", icon: "🎸", title: "Indie Rock", sound: "rock" },
+      { id: "em4", icon: "🔥", title: "High-BPM Synth", sound: "electronic" },
+      { id: "em5", icon: "🥁", title: "Upbeat Pop", sound: "upbeat_pop" },
+      { id: "em6", icon: "🎺", title: "Funk Brass", sound: "upbeat_pop" }
     ]
   },
   {
     id: "sad",
     name: "Sad",
     emoji: "🌧️",
+    caption: "Chapter IV: Gentle Rain — Even the quietest rain nourishes the roots beneath.",
     activities: [
-      { id: "s1", icon: "💧", title: "Drink Water", minutes: 2, tip: "Take one tiny, caring sip of water to gently reset." },
-      { id: "s2", icon: "🛋️", title: "Cozy Rest", minutes: 10, tip: "Wrap up somewhere warm and rest without guilt." },
-      { id: "s3", icon: "✍️", title: "Write Thoughts", minutes: 10, tip: "Put heavy feelings on paper so you don't hold them alone." },
-      { id: "s4", icon: "🚶", title: "Slow Walk", minutes: 10, tip: "Fresh air and gentle movement can soften a rough hour." },
-      { id: "s5", icon: "🎬", title: "Comfort Clip", minutes: 8, tip: "Watch something familiar and kind that feels safe." },
-      { id: "s6", icon: "🤝", title: "Text a Friend", minutes: 5, tip: "A simple message can make the day feel much lighter." }
+      { id: "s1", icon: "💧", title: "Drink Water", time: "2m" },
+      { id: "s2", icon: "🛋️", title: "Cozy Rest", time: "10m" },
+      { id: "s3", icon: "✍️", title: "Write Thoughts", time: "10m" },
+      { id: "s4", icon: "🚶", title: "Slow Walk", time: "10m" },
+      { id: "s5", icon: "🎬", title: "Comfort Clip", time: "8m" },
+      { id: "s6", icon: "🤝", title: "Text a Friend", time: "5m" }
     ],
     music: [
-      { id: "sm1", icon: "🎹", title: "Soft Piano", sound: "piano_sad" },
-      { id: "sm2", icon: "🌧️", title: "Rainy Lo-fi", sound: "rain_piano" },
-      { id: "sm3", icon: "🌙", title: "Late Night Pad", sound: "drone_soft" },
-      { id: "sm4", icon: "🎻", title: "Gentle Strings", sound: "strings" },
-      { id: "sm5", icon: "🌊", title: "Soft Waves", sound: "ocean" },
-      { id: "sm6", icon: "🎸", title: "Quiet Acoustic", sound: "acoustic_slow" }
+      { id: "sm1", icon: "🌧️", title: "Rainy Lo-fi", sound: "rain_piano" },
+      { id: "sm2", icon: "🎹", title: "Soft Piano", sound: "piano_soft" },
+      { id: "sm3", icon: "🎻", title: "Gentle Strings", sound: "strings" },
+      { id: "sm4", icon: "🌊", title: "Ocean Waves", sound: "ocean" },
+      { id: "sm5", icon: "🎸", title: "Soft Folk", sound: "acoustic" },
+      { id: "sm6", icon: "🌲", title: "Deep Brown Noise", sound: "brown_noise" }
     ]
   },
   {
     id: "stressed",
     name: "Stressed",
     emoji: "😮‍💨",
+    caption: "Chapter V: Soft Mist — Step back from the noise; breathe until the fog clears.",
     activities: [
-      { id: "st1", icon: "🌬️", title: "Box Breathing", minutes: 4, tip: "Breathe in 4s, hold 4s, breathe out 4s, hold 4s." },
-      { id: "st2", icon: "🗒️", title: "Brain-Dump List", minutes: 6, tip: "Write everything down and circle just ONE next step." },
-      { id: "st3", icon: "📵", title: "Mute Alerts", minutes: 15, tip: "Put your phone face down and give your mind true quiet." },
-      { id: "st4", icon: "🙆", title: "Neck Release", minutes: 5, tip: "Drop your shoulders and tilt your head slowly side to side." },
-      { id: "st5", icon: "🧊", title: "Cool Splash", minutes: 2, tip: "Cool water on your face helps signal your body to slow down." },
-      { id: "st6", icon: "👀", title: "Eye Break", minutes: 3, tip: "Look at something far away to soften tired eyes." }
+      { id: "st1", icon: "🌬️", title: "Box Breathing", time: "4m" },
+      { id: "st2", icon: "🗒️", title: "Brain-Dump List", time: "6m" },
+      { id: "st3", icon: "📵", title: "Mute Alerts", time: "15m" },
+      { id: "st4", icon: "🙆", title: "Neck Release", time: "5m" },
+      { id: "st5", icon: "🧊", title: "Cool Splash", time: "2m" },
+      { id: "st6", icon: "👀", title: "Eye Break", time: "3m" }
     ],
     music: [
-      { id: "stm1", icon: "🎶", title: "Binaural Calm", sound: "binaural" },
-      { id: "stm2", icon: "🌲", title: "Forest Mist", sound: "forest" },
-      { id: "stm3", icon: "🎹", title: "Slow Piano", sound: "piano_sad" },
-      { id: "stm4", icon: "🔔", title: "Soft Chimes", sound: "chimes" },
-      { id: "stm5", icon: "🌊", title: "Ocean Drift", sound: "ocean" },
-      { id: "stm6", icon: "🎻", title: "Warm Drone", sound: "drone_soft" }
+      { id: "stm1", icon: "🥣", title: "Singing Bowls", sound: "singing_bowls" },
+      { id: "stm2", icon: "🌲", title: "Forest Ambient", sound: "brown_noise" },
+      { id: "stm3", icon: "🎧", title: "Deep Brown Noise", sound: "brown_noise" },
+      { id: "stm4", icon: "🎻", title: "Gentle Strings", sound: "strings" },
+      { id: "stm5", icon: "🌊", title: "Ocean Waves", sound: "ocean" },
+      { id: "stm6", icon: "🌧️", title: "Rain & Piano", sound: "rain_piano" }
     ]
   }
 ];
 
-// ==================== WEB AUDIO API SYNTH ENGINE ====================
+// ==================== WEB AUDIO API SOUNDSCAPE ENGINE (SMOOTH FADES) ====================
 const audioEngine = {
   ctx: null,
   master: null,
+  trackGain: null,
   timers: [],
   nodes: [],
+  fadeTimer: null,
   activeTrackId: null,
+  muted: false,
+  targetVolume: 0.3,
 
   ensureContext() {
     if (!this.ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       this.ctx = new AudioCtx();
       this.master = this.ctx.createGain();
-      this.master.gain.value = 0.24;
+      this.master.gain.value = this.muted ? 0 : this.targetVolume;
       this.master.connect(this.ctx.destination);
     }
     if (this.ctx.state === "suspended") {
@@ -128,7 +137,16 @@ const audioEngine = {
     }
   },
 
-  stop() {
+  setMuted(muted) {
+    this.muted = muted;
+    if (this.master && this.ctx) {
+      const now = this.ctx.currentTime;
+      this.master.gain.cancelScheduledValues(now);
+      this.master.gain.setTargetAtTime(muted ? 0 : this.targetVolume, now, 0.08);
+    }
+  },
+
+  teardownNodes() {
     this.timers.forEach((id) => window.clearInterval(id));
     this.timers = [];
     this.nodes.forEach((node) => {
@@ -138,7 +156,30 @@ const audioEngine = {
       } catch (_) {}
     });
     this.nodes = [];
+    if (this.trackGain) {
+      try { this.trackGain.disconnect(); } catch (_) {}
+      this.trackGain = null;
+    }
+  },
+
+  stop(fadeMs = 420) {
+    if (this.fadeTimer) {
+      window.clearTimeout(this.fadeTimer);
+      this.fadeTimer = null;
+    }
     this.activeTrackId = null;
+    if (!this.ctx || !this.trackGain) {
+      this.teardownNodes();
+      return;
+    }
+    const now = this.ctx.currentTime;
+    this.trackGain.gain.cancelScheduledValues(now);
+    this.trackGain.gain.setValueAtTime(Math.max(0.0001, this.trackGain.gain.value), now);
+    this.trackGain.gain.exponentialRampToValueAtTime(0.0001, now + fadeMs / 1000);
+    this.fadeTimer = window.setTimeout(() => {
+      this.teardownNodes();
+      this.fadeTimer = null;
+    }, fadeMs + 40);
   },
 
   addNode(node) {
@@ -146,39 +187,50 @@ const audioEngine = {
     return node;
   },
 
-  createNoiseBuffer(seconds = 3) {
-    const sampleRate = this.ctx.sampleRate;
-    const buffer = this.ctx.createBuffer(1, sampleRate * seconds, sampleRate);
+  createNoiseBuffer(mode = "brown", seconds = 4) {
+    const sr = this.ctx.sampleRate;
+    const buffer = this.ctx.createBuffer(1, sr * seconds, sr);
     const data = buffer.getChannelData(0);
-    let last = 0;
-    for (let i = 0; i < data.length; i++) {
-      const white = Math.random() * 2 - 1;
-      // Smooth brown/pink-ish noise
-      data[i] = (last + 0.04 * white) / 1.04;
-      last = data[i];
-      data[i] *= 2.8;
+    if (mode === "pink") {
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < data.length; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + white * 0.029;
+        b1 = 0.985 * b1 + white * 0.032;
+        b2 = 0.95 * b2 + white * 0.048;
+        data[i] = (b0 + b1 + b2 + white * 0.04) * 1.4;
+      }
+    } else {
+      let last = 0;
+      for (let i = 0; i < data.length; i++) {
+        const white = Math.random() * 2 - 1;
+        data[i] = (last + 0.028 * white) / 1.028;
+        last = data[i];
+        data[i] *= 3.4;
+      }
     }
     return buffer;
   },
 
-  playTone(freq, duration, type = "sine", peak = 0.22, startOffset = 0) {
-    const now = this.ctx.currentTime + startOffset;
+  playTone(freq, duration, type = "sine", peak = 0.2, offset = 0) {
+    if (!this.trackGain) return;
+    const now = this.ctx.currentTime + offset;
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, now);
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(peak, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(peak, now + 0.06);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
     osc.connect(gain);
-    gain.connect(this.master);
+    gain.connect(this.trackGain);
     osc.start(now);
-    osc.stop(now + duration + 0.05);
+    osc.stop(now + duration + 0.06);
   },
 
-  startNoiseLayer(filterType, freq, q, gainValue) {
+  startNoiseLayer(mode, filterType, freq, q, gainVal) {
     const src = this.addNode(this.ctx.createBufferSource());
-    src.buffer = this.createNoiseBuffer(4);
+    src.buffer = this.createNoiseBuffer(mode, 4);
     src.loop = true;
 
     const filter = this.ctx.createBiquadFilter();
@@ -187,16 +239,16 @@ const audioEngine = {
     filter.Q.value = q;
 
     const gain = this.ctx.createGain();
-    gain.gain.value = gainValue;
+    gain.gain.value = gainVal;
 
     src.connect(filter);
     filter.connect(gain);
-    gain.connect(this.master);
+    gain.connect(this.trackGain);
     src.start();
     return { src, filter, gain };
   },
 
-  startDrone(freqs, type = "sine", gainVal = 0.1) {
+  startPad(freqs, type = "sine", gainVal = 0.09) {
     freqs.forEach((f) => {
       const osc = this.addNode(this.ctx.createOscillator());
       const gain = this.ctx.createGain();
@@ -204,7 +256,7 @@ const audioEngine = {
       osc.frequency.value = f;
       gain.gain.value = gainVal;
       osc.connect(gain);
-      gain.connect(this.master);
+      gain.connect(this.trackGain);
       osc.start();
     });
   },
@@ -215,121 +267,85 @@ const audioEngine = {
       return false;
     }
 
-    this.stop();
+    if (this.fadeTimer) {
+      window.clearTimeout(this.fadeTimer);
+      this.fadeTimer = null;
+    }
+    this.teardownNodes();
     this.ensureContext();
-    this.activeTrackId = track.id;
 
+    this.trackGain = this.ctx.createGain();
+    const now = this.ctx.currentTime;
+    this.trackGain.gain.setValueAtTime(0.0001, now);
+    this.trackGain.gain.exponentialRampToValueAtTime(1, now + 0.55);
+    this.trackGain.connect(this.master);
+
+    this.activeTrackId = track.id;
     const s = track.sound;
     let step = 0;
 
-    if (s === "acoustic" || s === "acoustic_slow") {
-      const notes = s === "acoustic"
-        ? [261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 293.66, 349.23, 440.0, 392.0]
-        : [220.0, 261.63, 329.63, 293.66, 246.94, 329.63];
-      const tempo = s === "acoustic" ? 420 : 880;
-      const playStep = () => this.playTone(notes[step++ % notes.length], 0.9, "triangle", 0.22);
-      playStep();
-      this.timers.push(window.setInterval(playStep, tempo));
-    } else if (s === "piano_bright" || s === "piano_sad") {
-      const chords = s === "piano_bright"
-        ? [[261.63, 329.63, 392.0], [293.66, 349.23, 440.0], [329.63, 392.0, 493.88], [349.23, 440.0, 523.25]]
-        : [[220.0, 261.63, 329.63], [174.61, 220.0, 261.63], [196.0, 246.94, 293.66], [164.81, 196.0, 246.94]];
-      const playStep = () => {
-        const chord = chords[step++ % chords.length];
-        chord.forEach((f, idx) => this.playTone(f, 2.2, "sine", 0.14, idx * 0.12));
+    if (s === "rain_piano") {
+      // Soft filtered pink-noise rain + warm electric piano chords
+      this.startNoiseLayer("pink", "bandpass", 1050, 0.55, 0.28);
+      const chords = [
+        [220, 261.63, 329.63, 392],
+        [196, 246.94, 293.66, 369.99],
+        [174.61, 220, 261.63, 329.63]
+      ];
+      const run = () => {
+        chords[step++ % chords.length].forEach((f, i) => this.playTone(f, 2.8, "sine", 0.09, i * 0.14));
       };
-      playStep();
-      this.timers.push(window.setInterval(playStep, s === "piano_bright" ? 1800 : 2600));
-    } else if (s === "lofi_up" || s === "lofi_calm") {
-      this.startNoiseLayer("lowpass", 900, 0.7, 0.08);
-      const chords = s === "lofi_up"
-        ? [[261.63, 329.63, 392.0, 493.88], [220.0, 261.63, 329.63, 392.0]]
-        : [[196.0, 246.94, 293.66, 369.99], [174.61, 220.0, 261.63, 329.63]];
-      const beatMs = s === "lofi_up" ? 560 : 760;
-      const playStep = () => {
-        if (step % 2 === 0) this.playTone(75, 0.18, "sine", 0.34);
-        if (step % 4 === 0) {
-          chords[(step / 4) % chords.length | 0].forEach((f) => this.playTone(f, 1.8, "triangle", 0.08));
-        }
-        step++;
-      };
-      playStep();
-      this.timers.push(window.setInterval(playStep, beatMs));
-    } else if (s === "rain_piano") {
-      this.startNoiseLayer("bandpass", 1100, 0.6, 0.24);
-      const notes = [261.63, 293.66, 329.63, 392.0, 440.0, 329.63];
-      const playStep = () => this.playTone(notes[step++ % notes.length], 2.4, "sine", 0.12);
-      playStep();
-      this.timers.push(window.setInterval(playStep, 1900));
-    } else if (s === "ocean") {
-      const layer = this.startNoiseLayer("lowpass", 420, 0.8, 0.36);
+      run();
+      this.timers.push(window.setInterval(run, 2900));
+    } else if (s === "ocean" || s === "brown_noise") {
+      // Low-pass filtered brown-noise waves slowly swelling in and out
+      const layer = this.startNoiseLayer("brown", "lowpass", s === "ocean" ? 360 : 280, 0.7, 0.5);
       const lfo = this.addNode(this.ctx.createOscillator());
       const lfoGain = this.ctx.createGain();
-      lfo.frequency.value = 0.14;
-      lfoGain.gain.value = 260;
+      lfo.frequency.value = s === "ocean" ? 0.12 : 0.08;
+      lfoGain.gain.value = s === "ocean" ? 240 : 120;
       lfo.connect(lfoGain);
       lfoGain.connect(layer.filter.frequency);
       lfo.start();
-    } else if (s === "forest") {
-      this.startNoiseLayer("bandpass", 650, 1.2, 0.18);
-      const birdNotes = [880, 1046.5, 1174.66, 987.77];
-      this.timers.push(window.setInterval(() => {
-        const f = birdNotes[step++ % birdNotes.length];
-        this.playTone(f, 0.28, "sine", 0.05);
-        this.playTone(f * 1.12, 0.22, "sine", 0.04, 0.16);
-      }, 2800));
-    } else if (s === "electronic" || s === "synthwave") {
-      const seq = s === "electronic"
-        ? [130.81, 130.81, 164.81, 196.0, 146.83, 196.0, 220.0, 196.0]
-        : [110.0, 164.81, 220.0, 261.63, 146.83, 220.0, 164.81, 196.0];
-      const playStep = () => {
-        this.playTone(seq[step % seq.length], 0.22, "sawtooth", 0.09);
-        if (step % 2 === 0) this.playTone(68, 0.15, "sine", 0.32);
+    } else if (s === "lofi_chill" || s === "acoustic" || s === "piano_soft") {
+      // Mellow warm chord progressions with gentle plucked notes
+      const chords = s === "piano_soft"
+        ? [[261.63, 329.63, 392], [220, 261.63, 329.63], [174.61, 220, 261.63], [196, 246.94, 293.66]]
+        : [[261.63, 329.63, 392, 493.88], [220, 261.63, 329.63, 392], [174.61, 220, 261.63, 329.63]];
+      const wave = s === "acoustic" ? "triangle" : "sine";
+      const run = () => {
+        const chord = chords[step++ % chords.length];
+        chord.forEach((f, idx) => this.playTone(f, s === "acoustic" ? 1.3 : 2.5, wave, 0.11, idx * 0.18));
+      };
+      run();
+      this.timers.push(window.setInterval(run, s === "lofi_chill" ? 1900 : 2300));
+    } else if (s === "upbeat_pop" || s === "electronic" || s === "synthwave" || s === "rock") {
+      // Soft rhythmic synth pulse + bright energetic arpeggios
+      const seq = s === "rock"
+        ? [146.83, 146.83, 174.61, 196, 220, 196, 174.61, 146.83]
+        : s === "synthwave"
+          ? [130.81, 196, 261.63, 329.63, 146.83, 220, 293.66, 349.23]
+          : [261.63, 329.63, 392, 523.25, 392, 329.63, 293.66, 392];
+      const tempo = s === "electronic" ? 240 : s === "rock" ? 270 : 300;
+      const run = () => {
+        const f = seq[step % seq.length];
+        this.playTone(f, 0.28, s === "rock" ? "square" : "triangle", s === "rock" ? 0.06 : 0.11);
+        if (step % 2 === 0) this.playTone(72, 0.16, "sine", 0.26);
         step++;
       };
-      playStep();
-      this.timers.push(window.setInterval(playStep, s === "electronic" ? 240 : 300));
-    } else if (s === "rock") {
-      const riffs = [146.83, 146.83, 174.61, 196.0, 146.83, 220.0, 196.0, 174.61];
-      const playStep = () => {
-        const f = riffs[step++ % riffs.length];
-        this.playTone(f, 0.24, "square", 0.08);
-        this.playTone(f * 1.5, 0.22, "sawtooth", 0.05);
-      };
-      playStep();
-      this.timers.push(window.setInterval(playStep, 280));
-    } else if (s === "disco" || s === "tropical") {
-      const notes = s === "disco"
-        ? [261.63, 329.63, 392.0, 440.0, 523.25, 440.0, 392.0, 329.63]
-        : [329.63, 392.0, 493.88, 587.33, 493.88, 392.0];
-      const playStep = () => {
-        this.playTone(notes[step % notes.length], 0.26, "triangle", 0.16);
-        if (step % 2 === 0) this.playTone(90, 0.14, "sine", 0.26);
-        step++;
-      };
-      playStep();
-      this.timers.push(window.setInterval(playStep, s === "disco" ? 310 : 380));
-    } else if (s === "jazz") {
-      const chords = [
-        [261.63, 311.13, 392.0, 466.16],
-        [293.66, 349.23, 440.0, 523.25],
-        [233.08, 293.66, 349.23, 440.0]
-      ];
-      const playStep = () => {
-        chords[step++ % chords.length].forEach((f, idx) => this.playTone(f, 1.4, "sine", 0.11, idx * 0.04));
-      };
-      playStep();
-      this.timers.push(window.setInterval(playStep, 1400));
-    } else if (s === "strings" || s === "drone_soft") {
-      this.startDrone(s === "strings" ? [196.0, 293.66, 392.0] : [130.81, 196.0, 246.94], "sine", 0.11);
-    } else if (s === "binaural") {
-      // Gentle calming beat difference (200 Hz & 206 Hz)
-      this.startDrone([200, 206], "sine", 0.14);
-    } else if (s === "chimes") {
-      const notes = [523.25, 659.25, 783.99, 1046.5, 880.0];
-      const playStep = () => this.playTone(notes[step++ % notes.length], 2.8, "sine", 0.14);
-      playStep();
-      this.timers.push(window.setInterval(playStep, 1850));
+      run();
+      this.timers.push(window.setInterval(run, tempo));
+    } else if (s === "singing_bowls" || s === "strings") {
+      // Warm harmonic bell/pad tones with slow fade-in
+      if (s === "strings") {
+        this.startPad([196, 293.66, 392], "sine", 0.085);
+      } else {
+        this.startPad([174.61, 261.63], "sine", 0.09);
+        const bells = [523.25, 659.25, 783.99, 587.33];
+        const ring = () => this.playTone(bells[step++ % bells.length], 4.2, "sine", 0.11);
+        ring();
+        this.timers.push(window.setInterval(ring, 3600));
+      }
     }
 
     return true;
@@ -342,12 +358,7 @@ const state = {
   activityBatch: {},
   musicBatch: {},
   doneActivities: new Set(),
-  playingTrackId: null,
-  // Modal timer state
-  activeActivity: null,
-  timerSeconds: 0,
-  timerRunning: false,
-  timerInterval: null
+  playingTrackId: null
 };
 
 MOODS.forEach((m) => {
@@ -365,26 +376,19 @@ const backBtn = document.getElementById("backBtn");
 const brandBtn = document.getElementById("brandBtn");
 const surpriseBtn = document.getElementById("surpriseBtn");
 const shuffleBtn = document.getElementById("shuffleBtn");
+const muteBtn = document.getElementById("muteBtn");
+const muteIcon = document.getElementById("muteIcon");
+const muteLabel = document.getElementById("muteLabel");
 
-const selectedMoodName = document.getElementById("selectedMoodName");
-const selectedMoodEmoji = document.getElementById("selectedMoodEmoji");
+const chapterCaption = document.getElementById("chapterCaption");
 const activitiesGrid = document.getElementById("activitiesGrid");
 const musicGrid = document.getElementById("musicGrid");
 const weatherParticles = document.getElementById("weatherParticles");
-
-// Modal DOM
-const activityModal = document.getElementById("activityModal");
-const modalCloseBtn = document.getElementById("modalCloseBtn");
-const modalEmoji = document.getElementById("modalEmoji");
-const modalTitle = document.getElementById("modalTitle");
-const modalTip = document.getElementById("modalTip");
-const timerDisplay = document.getElementById("timerDisplay");
-const timerToggleBtn = document.getElementById("timerToggleBtn");
-const timerResetBtn = document.getElementById("timerResetBtn");
-const modalDoneBtn = document.getElementById("modalDoneBtn");
-
+const toastMsg = document.getElementById("toastMsg");
 const srAnnouncer = document.getElementById("srAnnouncer");
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+let toastTimeout = null;
 
 // ==================== HELPERS ====================
 function getMoodById(id) {
@@ -399,12 +403,6 @@ function rand(min, max) {
   return Math.random() * (max - min) + min;
 }
 
-function formatTime(totalSeconds) {
-  const m = Math.floor(totalSeconds / 60);
-  const s = totalSeconds % 60;
-  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-}
-
 function announce(msg) {
   srAnnouncer.textContent = "";
   window.setTimeout(() => {
@@ -412,7 +410,24 @@ function announce(msg) {
   }, 25);
 }
 
-// ==================== WEATHER PARTICLES ====================
+function showToast(text) {
+  if (!toastMsg) return;
+  toastMsg.textContent = text;
+  toastMsg.hidden = false;
+  if (toastTimeout) window.clearTimeout(toastTimeout);
+  toastTimeout = window.setTimeout(() => {
+    toastMsg.hidden = true;
+  }, 2200);
+}
+
+function stopActiveMusic() {
+  if (state.playingTrackId !== null || audioEngine.activeTrackId !== null) {
+    audioEngine.stop();
+    state.playingTrackId = null;
+  }
+}
+
+// ==================== WEATHER PARTICLE ENGINE ====================
 function renderWeather(moodId) {
   weatherParticles.innerHTML = "";
   if (reducedMotionQuery.matches) return;
@@ -457,14 +472,14 @@ function renderWeather(moodId) {
       frag.appendChild(w);
     }
   } else if (moodId === "sad") {
-    for (let i = 0; i < 56; i++) {
+    for (let i = 0; i < 60; i++) {
       const r = document.createElement("span");
       r.className = "raindrop";
-      r.style.cssText = `height:${rand(18, 42)}px;left:${rand(0, 112)}%;--dur:${rand(0.95, 1.55)}s;--delay:${rand(-1.6, 0)}s`;
+      r.style.cssText = `height:${rand(18, 42)}px;left:${rand(0, 112)}%;--dur:${rand(0.9, 1.5)}s;--delay:${rand(-1.6, 0)}s`;
       frag.appendChild(r);
     }
   } else if (moodId === "stressed") {
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 20; i++) {
       const m = document.createElement("span");
       m.className = "mote";
       const s = rand(6, 15);
@@ -479,7 +494,29 @@ if (typeof reducedMotionQuery.addEventListener === "function") {
   reducedMotionQuery.addEventListener("change", () => renderWeather(state.currentMoodId || "default"));
 }
 
-// ==================== RENDER MOOD BUTTONS ====================
+// ==================== TREE PETAL BURST ====================
+function spawnPetalBurst(clientX, clientY) {
+  if (reducedMotionQuery.matches) return;
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement("span");
+    p.className = "burst-petal";
+    const angle = (Math.PI * 2 * i) / 14 + rand(-0.25, 0.25);
+    const dist = rand(48, 128);
+    p.style.left = `${clientX}px`;
+    p.style.top = `${clientY}px`;
+    p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+    p.style.setProperty("--dy", `${Math.sin(angle) * dist - rand(10, 34)}px`);
+    p.style.setProperty("--rot", `${rand(120, 420)}deg`);
+    document.body.appendChild(p);
+    window.setTimeout(() => p.remove(), 950);
+  }
+}
+
+document.querySelectorAll(".tree-gap").forEach((gap) => {
+  gap.addEventListener("click", (e) => spawnPetalBurst(e.clientX, e.clientY));
+});
+
+// ==================== RENDER FUNCTIONS ====================
 function createMoodButtons(container, activeId) {
   container.innerHTML = "";
   MOODS.forEach((mood) => {
@@ -494,33 +531,56 @@ function createMoodButtons(container, activeId) {
   });
 }
 
-// ==================== RENDER ACTIVITIES & MUSIC ====================
+function updateRitualLight(mood) {
+  const current = getSliceOfThree(mood.activities, state.activityBatch[mood.id] || 0);
+  const doneCount = current.filter((a) => state.doneActivities.has(a.id)).length;
+  body.setAttribute("data-done-count", String(doneCount));
+}
+
 function renderActivities(mood) {
   const items = getSliceOfThree(mood.activities, state.activityBatch[mood.id] || 0);
   activitiesGrid.innerHTML = "";
+
   items.forEach((act) => {
     const isDone = state.doneActivities.has(act.id);
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `glass-pill activity-pill ${isDone ? "is-done" : ""}`;
+    btn.className = `glass-pill activity-pill pill-slide-in ${isDone ? "is-done" : ""}`;
+    btn.setAttribute("aria-pressed", isDone ? "true" : "false");
     btn.innerHTML = `
-      <span aria-hidden="true">${isDone ? "✅" : act.icon}</span>
+      <span class="check-circle" aria-hidden="true">${isDone ? "✓" : ""}</span>
+      <span aria-hidden="true">${act.icon}</span>
       <span class="pill-title">${act.title}</span>
-      <span class="pill-meta">• ${isDone ? "Done" : `${act.minutes}m`}</span>
+      <span class="pill-meta">${isDone ? "Done" : act.time}</span>
     `;
-    btn.addEventListener("click", () => openActivityModal(act));
+
+    btn.addEventListener("click", () => {
+      if (state.doneActivities.has(act.id)) {
+        state.doneActivities.delete(act.id);
+        announce(`Marked ${act.title} as not done.`);
+      } else {
+        state.doneActivities.add(act.id);
+        showToast("✨ Nice work! The light grows brighter.");
+        announce(`Nice work! Completed ${act.title}.`);
+      }
+      renderActivities(mood);
+    });
+
     activitiesGrid.appendChild(btn);
   });
+
+  updateRitualLight(mood);
 }
 
 function renderMusic(mood) {
   const items = getSliceOfThree(mood.music, state.musicBatch[mood.id] || 0);
   musicGrid.innerHTML = "";
+
   items.forEach((track) => {
     const isPlaying = state.playingTrackId === track.id;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `glass-pill music-pill ${isPlaying ? "is-playing" : ""}`;
+    btn.className = `glass-pill music-pill pill-slide-in ${isPlaying ? "is-playing" : ""}`;
     btn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
     btn.innerHTML = `
       <span aria-hidden="true">${track.icon}</span>
@@ -531,109 +591,19 @@ function renderMusic(mood) {
           : ""
       }
     `;
+
     btn.addEventListener("click", () => {
       const started = audioEngine.play(track);
       state.playingTrackId = started ? track.id : null;
       renderMusic(mood);
       announce(started ? `Now playing ${track.title}.` : `Stopped ${track.title}.`);
     });
+
     musicGrid.appendChild(btn);
   });
 }
 
-// ==================== ACTIVITY TIMER POPUP ====================
-function pauseTimer() {
-  if (state.timerInterval) {
-    window.clearInterval(state.timerInterval);
-    state.timerInterval = null;
-  }
-  state.timerRunning = false;
-  timerToggleBtn.textContent = state.timerSeconds === 0 ? "▶ Done" : "▶ Start";
-}
-
-function openActivityModal(act) {
-  pauseTimer();
-  state.activeActivity = act;
-  state.timerSeconds = act.minutes * 60;
-
-  modalEmoji.textContent = act.icon;
-  modalTitle.textContent = act.title;
-  modalTip.textContent = act.tip;
-  timerDisplay.textContent = formatTime(state.timerSeconds);
-  timerToggleBtn.textContent = "▶ Start";
-
-  const isDone = state.doneActivities.has(act.id);
-  modalDoneBtn.textContent = isDone ? "↺ Undo Done" : "✓ Done";
-
-  activityModal.hidden = false;
-  timerToggleBtn.focus();
-}
-
-function closeActivityModal() {
-  pauseTimer();
-  activityModal.hidden = true;
-  state.activeActivity = null;
-}
-
-timerToggleBtn.addEventListener("click", () => {
-  if (!state.activeActivity) return;
-  if (state.timerRunning) {
-    pauseTimer();
-    return;
-  }
-  if (state.timerSeconds <= 0) {
-    state.timerSeconds = state.activeActivity.minutes * 60;
-    timerDisplay.textContent = formatTime(state.timerSeconds);
-  }
-  state.timerRunning = true;
-  timerToggleBtn.textContent = "⏸ Pause";
-  state.timerInterval = window.setInterval(() => {
-    state.timerSeconds -= 1;
-    if (state.timerSeconds <= 0) {
-      state.timerSeconds = 0;
-      timerDisplay.textContent = "00:00";
-      pauseTimer();
-      announce(`${state.activeActivity.title} timer finished.`);
-    } else {
-      timerDisplay.textContent = formatTime(state.timerSeconds);
-    }
-  }, 1000);
-});
-
-timerResetBtn.addEventListener("click", () => {
-  if (!state.activeActivity) return;
-  pauseTimer();
-  state.timerSeconds = state.activeActivity.minutes * 60;
-  timerDisplay.textContent = formatTime(state.timerSeconds);
-});
-
-modalDoneBtn.addEventListener("click", () => {
-  if (!state.activeActivity || !state.currentMoodId) return;
-  const id = state.activeActivity.id;
-  if (state.doneActivities.has(id)) {
-    state.doneActivities.delete(id);
-    announce(`Marked ${state.activeActivity.title} as not done.`);
-  } else {
-    state.doneActivities.add(id);
-    announce(`Marked ${state.activeActivity.title} as done.`);
-  }
-  renderActivities(getMoodById(state.currentMoodId));
-  closeActivityModal();
-});
-
-modalCloseBtn.addEventListener("click", closeActivityModal);
-activityModal.addEventListener("click", (e) => {
-  if (e.target === activityModal) closeActivityModal();
-});
-
-function stopActiveMusic() {
-  if (state.playingTrackId !== null || audioEngine.activeTrackId !== null) {
-    audioEngine.stop();
-    state.playingTrackId = null;
-  }
-}
-
-// ==================== NAVIGATION & EVENTS ====================
+// ==================== NAVIGATION & CONTROLS ====================
 function selectMood(moodId) {
   stopActiveMusic();
   state.currentMoodId = moodId;
@@ -641,8 +611,7 @@ function selectMood(moodId) {
 
   body.setAttribute("data-mood", mood.id);
   renderWeather(mood.id);
-  selectedMoodName.textContent = mood.name;
-  selectedMoodEmoji.textContent = mood.emoji;
+  chapterCaption.textContent = mood.caption;
 
   createMoodButtons(moodSwitcher, mood.id);
   renderActivities(mood);
@@ -652,21 +621,21 @@ function selectMood(moodId) {
   screenHome.hidden = true;
   screenDetail.hidden = false;
   window.requestAnimationFrame(() => screenDetail.classList.add("is-active"));
-  announce(`Switched to ${mood.name} mood.`);
+  announce(`Entered ${mood.name}. ${mood.caption}`);
 }
 
 function goHome() {
   stopActiveMusic();
-  closeActivityModal();
   state.currentMoodId = null;
   body.setAttribute("data-mood", "default");
+  body.setAttribute("data-done-count", "0");
   renderWeather("default");
 
   screenDetail.classList.remove("is-active");
   screenDetail.hidden = true;
   screenHome.hidden = false;
   window.requestAnimationFrame(() => screenHome.classList.add("is-active"));
-  announce("Returned to home screen.");
+  announce("Returned to opening scene.");
 }
 
 backBtn.addEventListener("click", goHome);
@@ -691,18 +660,65 @@ shuffleBtn.addEventListener("click", () => {
 
   renderActivities(mood);
   renderMusic(mood);
-  announce(`Shuffled suggestions for ${mood.name}.`);
+  announce(`New chapter mix for ${mood.name}.`);
+});
+
+muteBtn.addEventListener("click", () => {
+  const nextMuted = !audioEngine.muted;
+  audioEngine.setMuted(nextMuted);
+  muteBtn.classList.toggle("is-muted", nextMuted);
+  muteBtn.setAttribute("aria-pressed", nextMuted ? "true" : "false");
+  muteIcon.textContent = nextMuted ? "🔇" : "🔊";
+  muteLabel.textContent = nextMuted ? "Muted" : "Sound";
+  announce(nextMuted ? "Sound muted." : "Sound unmuted.");
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    if (!activityModal.hidden) {
-      closeActivityModal();
-    } else if (state.currentMoodId !== null) {
-      goHome();
-    }
+  if (e.key === "Escape" && state.currentMoodId !== null) {
+    goHome();
+    const first = moodGrid.querySelector(".mood-pill");
+    if (first) first.focus();
   }
 });
+
+// ==================== SUBTLE PARALLAX (SHARP, FLAT ON BG) ====================
+(function initParallax() {
+  const root = document.documentElement;
+  let targetX = 0, targetY = 0, curX = 0, curY = 0;
+
+  window.addEventListener("mousemove", (e) => {
+    if (reducedMotionQuery.matches) return;
+    targetX = (e.clientX / window.innerWidth) * 2 - 1;
+    targetY = (e.clientY / window.innerHeight) * 2 - 1;
+  }, { passive: true });
+
+  document.addEventListener("mouseleave", () => {
+    targetX = 0;
+    targetY = 0;
+  });
+
+  function tick() {
+    if (!reducedMotionQuery.matches) {
+      curX += (targetX - curX) * 0.06;
+      curY += (targetY - curY) * 0.06;
+      root.style.setProperty("--bg-tx", `${(-curX * 6).toFixed(1)}px`);
+      root.style.setProperty("--bg-ty", `${(-curY * 6).toFixed(1)}px`);
+      root.style.setProperty("--mid-tx", `${(-curX * 16).toFixed(1)}px`);
+      root.style.setProperty("--mid-ty", `${(-curY * 16).toFixed(1)}px`);
+      root.style.setProperty("--fg-tx", `${(-curX * 26).toFixed(1)}px`);
+      root.style.setProperty("--fg-ty", `${(-curY * 26).toFixed(1)}px`);
+    } else {
+      root.style.setProperty("--bg-tx", "0px");
+      root.style.setProperty("--bg-ty", "0px");
+      root.style.setProperty("--mid-tx", "0px");
+      root.style.setProperty("--mid-ty", "0px");
+      root.style.setProperty("--fg-tx", "0px");
+      root.style.setProperty("--fg-ty", "0px");
+    }
+    window.requestAnimationFrame(tick);
+  }
+  window.requestAnimationFrame(tick);
+})();
 
 // ==================== INIT ====================
 createMoodButtons(moodGrid, null);
