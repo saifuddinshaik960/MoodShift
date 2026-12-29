@@ -1,0 +1,832 @@
+/* ==================== DESIGN TOKENS & MOOD THEMES ==================== */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --pill-bg: rgba(15, 23, 42, 0.48);
+  --pill-bg-hover: rgba(15, 23, 42, 0.64);
+  --pill-border: rgba(255, 255, 255, 0.22);
+  --pill-blur: blur(8px);
+  --text: #ffffff;
+  --text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7), 0 2px 12px rgba(0, 0, 0, 0.42);
+
+  --accent: #f9a8d4;
+  --accent-bg: rgba(244, 114, 182, 0.28);
+  --accent-border: rgba(249, 168, 212, 0.88);
+  --accent-glow: rgba(249, 168, 212, 0.35);
+
+  --success-bg: rgba(16, 185, 129, 0.42);
+  --success-border: rgba(52, 211, 153, 0.92);
+
+  --radius-pill: 999px;
+  --transition-fast: 0.18s ease;
+  --transition-theme: 1s ease;
+}
+
+body[data-mood="happy"] {
+  --accent: #FACC15;
+  --accent-bg: rgba(250, 204, 21, 0.22);
+  --accent-border: #FACC15;
+  --accent-glow: rgba(250, 204, 21, 0.4);
+}
+
+body[data-mood="calm"] {
+  --accent: #2DD4BF;
+  --accent-bg: rgba(45, 212, 191, 0.22);
+  --accent-border: #2DD4BF;
+  --accent-glow: rgba(45, 212, 191, 0.38);
+}
+
+body[data-mood="energetic"] {
+  --accent: #FB923C;
+  --accent-bg: rgba(251, 146, 60, 0.24);
+  --accent-border: #FB923C;
+  --accent-glow: rgba(251, 146, 60, 0.42);
+}
+
+body[data-mood="sad"] {
+  --accent: #60A5FA;
+  --accent-bg: rgba(96, 165, 250, 0.24);
+  --accent-border: #60A5FA;
+  --accent-glow: rgba(96, 165, 250, 0.38);
+}
+
+body[data-mood="stressed"] {
+  --accent: #C084FC;
+  --accent-bg: rgba(192, 132, 252, 0.24);
+  --accent-border: #C084FC;
+  --accent-glow: rgba(192, 132, 252, 0.4);
+}
+
+/* ==================== RESET & BASE ==================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==================== BACKGROUND (5 mood images, 1s crossfade, no tilt/zoom/overlay) ==================== */
+.scene-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: #1e293b;
+}
+
+.scene-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: none;
+  filter: none;
+  transition: opacity 1s ease;
+}
+
+.scene-image--happy,
+.scene-image--calm,
+.scene-image--energetic,
+.scene-image--sad,
+.scene-image--stressed {
+  background-image: url("background.png");
+}
+
+/* Start screen uses happy.jpg */
+body[data-mood="default"] .scene-image--happy,
+body[data-mood="happy"] .scene-image--happy {
+  opacity: 1;
+}
+
+body[data-mood="calm"] .scene-image--calm { opacity: 1; }
+body[data-mood="energetic"] .scene-image--energetic { opacity: 1; }
+body[data-mood="sad"] .scene-image--sad { opacity: 1; }
+body[data-mood="stressed"] .scene-image--stressed { opacity: 1; }
+
+/* ==================== WEATHER LAYER (15% TINT, NON-BLOCKING) ==================== */
+.weather-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none !important;
+  overflow: hidden;
+}
+
+.weather-layer * {
+  pointer-events: none !important;
+}
+
+.weather-tint {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--transition-theme), background var(--transition-theme);
+}
+
+body[data-mood="happy"] .weather-tint {
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(250, 204, 21, 0.44) 0%, rgba(253, 224, 71, 0.24) 55%, transparent 100%);
+}
+
+body[data-mood="calm"] .weather-tint {
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(20, 184, 166, 0.4) 0%, rgba(45, 212, 191, 0.22) 58%, transparent 100%);
+}
+
+body[data-mood="energetic"] .weather-tint {
+  opacity: 1;
+  background: linear-gradient(160deg, rgba(249, 115, 22, 0.46) 0%, rgba(251, 146, 60, 0.26) 55%, rgba(194, 65, 12, 0.16) 100%);
+}
+
+body[data-mood="sad"] .weather-tint {
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.6) 0%, rgba(51, 65, 85, 0.44) 60%, rgba(15, 23, 42, 0.3) 100%);
+}
+
+body[data-mood="stressed"] .weather-tint {
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.4) 0%, rgba(192, 132, 252, 0.24) 58%, transparent 100%);
+}
+
+/* Sun glow */
+.weather-sun-glow {
+  position: absolute;
+  top: -120px;
+  right: -110px;
+  width: min(55vw, 480px);
+  height: min(55vw, 480px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 251, 205, 0.85) 0%, rgba(253, 224, 71, 0.34) 40%, transparent 74%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+body[data-mood="happy"] .weather-sun-glow {
+  opacity: 1;
+  animation: sunPulse 6s ease-in-out infinite;
+}
+
+.weather-sun-rays {
+  position: absolute;
+  top: -220px;
+  right: -220px;
+  width: 680px;
+  height: 680px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(254, 240, 138, 0.13) 0deg 10deg, transparent 10deg 26deg);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 12%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 12%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+body[data-mood="happy"] .weather-sun-rays {
+  opacity: 0.68;
+  animation: sunRaysSpin 42s linear infinite;
+}
+
+/* Clouds */
+.weather-clouds {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+body[data-mood="calm"] .weather-clouds {
+  opacity: 1;
+}
+
+.cloud {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.45) 0%, rgba(224, 250, 246, 0.14) 60%, transparent 78%);
+  filter: blur(14px);
+}
+
+.cloud-1 { width: 380px; height: 120px; top: 12%; left: -400px; animation: cloudDrift 48s linear infinite; }
+.cloud-2 { width: 480px; height: 140px; top: 26%; left: -520px; animation: cloudDrift 64s linear infinite -20s; }
+.cloud-3 { width: 320px; height: 100px; top: 40%; left: -340px; animation: cloudDrift 56s linear infinite -35s; }
+
+/* Mist */
+.weather-mist {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+body[data-mood="stressed"] .weather-mist {
+  opacity: 1;
+}
+
+.mist-band {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: 30vh;
+  border-radius: 50%;
+  filter: blur(34px);
+  background: radial-gradient(ellipse at center, rgba(233, 224, 255, 0.34) 0%, rgba(196, 181, 253, 0.14) 50%, transparent 76%);
+}
+
+.mist-1 { top: 8%; animation: mistFloat 28s ease-in-out infinite alternate; }
+.mist-2 { top: 38%; animation: mistFloat 34s ease-in-out infinite alternate-reverse; }
+.mist-3 { bottom: 2%; animation: mistFloat 40s ease-in-out infinite alternate; }
+
+/* Wind sheen */
+.weather-wind {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: repeating-linear-gradient(-12deg, transparent 0px, transparent 96px, rgba(255, 237, 213, 0.08) 98px, transparent 102px);
+  transition: opacity 0.5s ease;
+}
+
+body[data-mood="energetic"] .weather-wind {
+  opacity: 1;
+  animation: windSweep 3s linear infinite;
+}
+
+.weather-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  border-radius: 75% 0 75% 0;
+  opacity: 0.86;
+  will-change: transform, opacity;
+}
+
+.petal--default { background: linear-gradient(135deg, #ffd1e6, #f472b6); animation: petalFallSlow var(--dur, 14s) linear var(--delay, 0s) infinite; }
+.petal--happy { background: linear-gradient(135deg, #ffe4ef, #fde68a); animation: petalFallHappy var(--dur, 10s) linear var(--delay, 0s) infinite; }
+.petal--calm { background: linear-gradient(135deg, #fce7f3, #99f6e4); animation: petalDriftCalm var(--dur, 17s) ease-in-out var(--delay, 0s) infinite; }
+.petal--energetic { background: linear-gradient(135deg, #ffedd5, #fb7185); animation: petalSwirlFast var(--dur, 4.2s) linear var(--delay, 0s) infinite; }
+
+.wind-streak {
+  position: absolute;
+  left: -220px;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, rgba(255, 237, 213, 0.65), transparent);
+  transform: rotate(-8deg);
+  animation: windStreakFly var(--dur, 1.8s) linear var(--delay, 0s) infinite;
+}
+
+.raindrop {
+  position: absolute;
+  top: -60px;
+  width: 1.8px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, transparent, rgba(219, 234, 254, 0.82), rgba(147, 197, 253, 0.25));
+  animation: rainFall var(--dur, 1.2s) linear var(--delay, 0s) infinite;
+}
+
+.mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(233, 224, 255, 0.82), rgba(196, 181, 253, 0.12));
+  filter: blur(1px);
+  animation: moteDrift var(--dur, 26s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* ==================== SCREEN STRUCTURE (MATCHING MOCKUP) ==================== */
+.screen {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 20px calc(8px + env(safe-area-inset-bottom, 0px));
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.screen.is-active {
+  opacity: 1;
+}
+
+/* Keep the middle completely clear for the tree */
+.tree-gap {
+  flex: 1 1 auto;
+  min-height: 220px;
+  pointer-events: none;
+}
+
+/* ==================== TOP STRIP ==================== */
+.top-strip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.top-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-shadow: var(--text-shadow);
+  padding: 4px 2px;
+}
+
+.brand-btn:hover {
+  opacity: 0.9;
+}
+
+.brand-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.top-title {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  font-weight: 700;
+  color: var(--text);
+  text-shadow: var(--text-shadow);
+  white-space: nowrap;
+}
+
+.title-dot {
+  opacity: 0.75;
+  margin: 0 3px;
+}
+
+.mood-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ==================== GLASS PILLS ==================== */
+.glass-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--pill-bg);
+  backdrop-filter: var(--pill-blur);
+  -webkit-backdrop-filter: var(--pill-blur);
+  border: 1px solid var(--pill-border);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: var(--text-shadow);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.glass-pill:hover {
+  background: var(--pill-bg-hover);
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24), 0 0 12px var(--accent-glow);
+}
+
+.glass-pill:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Mood switcher active state */
+.mood-pill.is-selected {
+  background: var(--accent-bg);
+  border: 1.5px solid var(--accent-border);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+/* Activity done state: checkmark + mood accent border + slight fade */
+.activity-pill.is-done {
+  background: var(--accent-bg);
+  border: 1.5px solid var(--accent-border);
+  opacity: 0.78;
+}
+
+.activity-pill.is-done .pill-title {
+  text-decoration: line-through;
+  opacity: 0.92;
+}
+
+/* Music active state: mood accent border + soft glow */
+.music-pill.is-playing {
+  background: var(--accent-bg);
+  border: 1.5px solid var(--accent-border);
+  box-shadow: 0 0 16px var(--accent-glow);
+}
+
+.pill-meta {
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+/* Equalizer inside active music pill */
+.equalizer {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+  margin-left: 2px;
+}
+
+.equalizer span {
+  width: 2px;
+  border-radius: 99px;
+  background: #ffffff;
+  animation: eqBounce 0.85s ease-in-out infinite;
+}
+
+.equalizer span:nth-child(1) { height: 4px; animation-delay: 0s; }
+.equalizer span:nth-child(2) { height: 11px; animation-delay: 0.18s; }
+.equalizer span:nth-child(3) { height: 7px; animation-delay: 0.36s; }
+
+/* Shuffle spinning */
+.shuffle-icon {
+  display: inline-block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-shuffle.is-spinning .shuffle-icon {
+  transform: rotate(360deg);
+}
+
+/* Screen 1 Surprise me pill */
+.btn-surprise {
+  padding: 9px 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+/* ==================== BOTTOM DOCK ==================== */
+.bottom-dock {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.dock-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dock-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: var(--text-shadow);
+  margin-right: 2px;
+}
+
+.dock-pills {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ==================== ACTIVITY TIMER POPUP ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(8, 12, 22, 0.38);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  padding: 22px 20px 20px;
+  border-radius: 22px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  text-align: center;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.9rem;
+  display: grid;
+  place-items: center;
+  transition: background-color var(--transition-fast);
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.modal-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.modal-emoji {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.modal-title {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.modal-tip {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.4;
+}
+
+.timer-display {
+  font-size: 2.6rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  margin: 8px 0 18px;
+  color: var(--accent);
+  text-shadow: 0 0 18px var(--accent-glow);
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.modal-btn {
+  min-height: 40px;
+  padding: 8px 16px;
+}
+
+.btn-timer-toggle {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+.btn-done {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+/* ==================== KEYFRAMES ==================== */
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes sunPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes sunRaysSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cloudDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100vw + 600px)); }
+}
+
+@keyframes mistFloat {
+  from { transform: translateX(-5%); }
+  to { transform: translateX(5%); }
+}
+
+@keyframes windSweep {
+  from { background-position: 0 0; }
+  to { background-position: 280px 60px; }
+}
+
+@keyframes petalFallSlow {
+  0% { transform: translate3d(0, -4vh, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.75; }
+  88% { opacity: 0.72; }
+  100% { transform: translate3d(12vw, 108vh, 0) rotate(260deg); opacity: 0; }
+}
+
+@keyframes petalFallHappy {
+  0% { transform: translate3d(0, -4vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.92; }
+  50% { transform: translate3d(14vw, 52vh, 0) rotate(210deg); }
+  90% { opacity: 0.85; }
+  100% { transform: translate3d(-4vw, 108vh, 0) rotate(420deg); opacity: 0; }
+}
+
+@keyframes petalDriftCalm {
+  0% { transform: translate3d(-4vw, -4vh, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.8; }
+  50% { transform: translate3d(18vw, 48vh, 0) rotate(140deg); }
+  88% { opacity: 0.74; }
+  100% { transform: translate3d(34vw, 108vh, 0) rotate(280deg); opacity: 0; }
+}
+
+@keyframes petalSwirlFast {
+  0% { transform: translate3d(-10vw, -2vh, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.95; }
+  35% { transform: translate3d(34vw, 24vh, 0) rotate(320deg); }
+  68% { transform: translate3d(68vw, 42vh, 0) rotate(680deg); }
+  92% { opacity: 0.9; }
+  100% { transform: translate3d(118vw, 76vh, 0) rotate(1020deg); opacity: 0; }
+}
+
+@keyframes windStreakFly {
+  0% { transform: translateX(0) rotate(-8deg); opacity: 0; }
+  15% { opacity: 0.6; }
+  85% { opacity: 0.45; }
+  100% { transform: translateX(calc(100vw + 420px)) rotate(-8deg); opacity: 0; }
+}
+
+@keyframes rainFall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(10deg); opacity: 0; }
+  10% { opacity: 0.78; }
+  90% { opacity: 0.65; }
+  100% { transform: translate3d(-14vh, 112vh, 0) rotate(10deg); opacity: 0; }
+}
+
+@keyframes moteDrift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.3; }
+  50% { transform: translate3d(24px, -26px, 0); opacity: 0.7; }
+}
+
+/* ==================== MOBILE (WRAP CLEANLY WITHOUT COVERING TRUNK) ==================== */
+@media (max-width: 1020px) {
+  .top-strip {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .top-title {
+    order: 2;
+    width: 100%;
+    white-space: normal;
+  }
+
+  .top-left {
+    order: 1;
+  }
+
+  .mood-bar {
+    order: 3;
+    width: 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  .screen {
+    padding: 12px 10px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .glass-pill {
+    min-height: 34px;
+    padding: 5px 11px;
+    font-size: 0.78rem;
+  }
+
+  .bottom-dock {
+    gap: 8px;
+  }
+
+  .dock-row {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .dock-pills {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .dock-label {
+    width: 100%;
+    text-align: center;
+    margin: 0;
+  }
+
+  .tree-gap {
+    min-height: 180px;
+  }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .weather-particles,
+  .weather-wind {
+    display: none !important;
+  }
+}

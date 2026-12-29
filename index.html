@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoodShift</title>
+  <link rel="preload" as="image" href="background.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-mood="default">
+  <!-- Fixed full-screen mood backgrounds (1s crossfade, no tilt/zoom/color overlay) -->
+  <div class="scene-bg" aria-hidden="true">
+    <div class="scene-image scene-image--happy"></div>
+    <div class="scene-image scene-image--calm"></div>
+    <div class="scene-image scene-image--energetic"></div>
+    <div class="scene-image scene-image--sad"></div>
+    <div class="scene-image scene-image--stressed"></div>
+  </div>
+
+  <!-- CSS weather overlays & particles (non-interactive) -->
+  <div class="weather-layer" id="weatherLayer" aria-hidden="true">
+    <div class="weather-tint"></div>
+    <div class="weather-sun-glow"></div>
+    <div class="weather-sun-rays"></div>
+    <div class="weather-clouds">
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+    </div>
+    <div class="weather-mist">
+      <div class="mist-band mist-1"></div>
+      <div class="mist-band mist-2"></div>
+      <div class="mist-band mist-3"></div>
+    </div>
+    <div class="weather-wind"></div>
+    <div class="weather-particles" id="weatherParticles"></div>
+  </div>
+
+  <!-- ==================== SCREEN 1: HOME ==================== -->
+  <section id="screenHome" class="screen screen-home is-active" aria-labelledby="homeHeading">
+    <header class="top-strip home-top">
+      <div class="brand" aria-label="MoodShift">
+        <span class="brand-icon" aria-hidden="true">🌸</span>
+        <span class="brand-name">MoodShift</span>
+      </div>
+      <h1 id="homeHeading" class="top-title">How are you feeling today?</h1>
+      <div class="mood-bar" id="moodGrid" role="group" aria-label="Choose your mood">
+        <!-- 5 glass mood buttons -->
+      </div>
+    </header>
+
+    <div class="tree-gap" aria-hidden="true"></div>
+
+    <footer class="bottom-dock home-bottom">
+      <button type="button" class="glass-pill btn-surprise" id="surpriseBtn">
+        <span aria-hidden="true">✨</span>
+        <span>Surprise me</span>
+      </button>
+    </footer>
+  </section>
+
+  <!-- ==================== SCREEN 2: MOOD SPACE ==================== -->
+  <section id="screenDetail" class="screen screen-detail" aria-labelledby="detailHeading" hidden>
+    <header class="top-strip detail-top">
+      <div class="top-left">
+        <button type="button" class="glass-pill btn-back" id="backBtn">
+          <span aria-hidden="true">←</span>
+          <span>Back</span>
+        </button>
+        <button type="button" class="brand brand-btn" id="brandBtn" aria-label="Return to MoodShift home">
+          <span class="brand-icon" aria-hidden="true">🌸</span>
+          <span class="brand-name">MoodShift</span>
+        </button>
+      </div>
+
+      <h1 id="detailHeading" class="top-title">
+        How are you feeling today? <span class="title-dot" aria-hidden="true">•</span>
+        <span id="selectedMoodName">Happy</span> <span id="selectedMoodEmoji" aria-hidden="true">😊</span>
+      </h1>
+    </header>
+
+    <div class="tree-gap" aria-hidden="true"></div>
+
+    <footer class="bottom-dock detail-bottom">
+      <nav class="dock-row mood-bar" id="moodSwitcher" aria-label="Switch mood">
+        <!-- 5 glass mood switcher buttons -->
+      </nav>
+
+      <div class="dock-row" aria-label="Activities">
+        <span class="dock-label">Activities:</span>
+        <div class="dock-pills" id="activitiesGrid">
+          <!-- 3 Activity pills -->
+        </div>
+      </div>
+
+      <div class="dock-row" aria-label="Music types">
+        <span class="dock-label">Music types:</span>
+        <div class="dock-pills" id="musicGrid">
+          <!-- 3 Music pills -->
+        </div>
+        <button type="button" class="glass-pill btn-shuffle" id="shuffleBtn">
+          <span class="shuffle-icon" aria-hidden="true">🔄</span>
+          <span>Shuffle suggestions</span>
+        </button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== ACTIVITY TIMER POPUP ==================== -->
+  <div class="modal-backdrop" id="activityModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close popup">✕</button>
+      <div class="modal-header">
+        <span class="modal-emoji" id="modalEmoji" aria-hidden="true">🧘</span>
+        <div>
+          <h2 class="modal-title" id="modalTitle">Box Breathing</h2>
+          <p class="modal-tip" id="modalTip">Inhale 4s, hold 4s, exhale 4s, hold 4s.</p>
+        </div>
+      </div>
+
+      <div class="timer-display" id="timerDisplay" aria-live="off">05:00</div>
+
+      <div class="modal-actions">
+        <button type="button" class="glass-pill modal-btn btn-timer-toggle" id="timerToggleBtn">▶ Start</button>
+        <button type="button" class="glass-pill modal-btn" id="timerResetBtn">↺ Reset</button>
+        <button type="button" class="glass-pill modal-btn btn-done" id="modalDoneBtn">✓ Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen reader announcements -->
+  <div class="sr-only" id="srAnnouncer" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
