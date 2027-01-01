@@ -928,6 +928,188 @@ body[data-mood="energetic"] .weather-wind {
   }
 }
 
+/* ==================== MOBILE PHONES (360px - 430px) ==================== */
+@media (max-width: 480px) {
+  html,
+  body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  /* Keep the full cherry blossom tree and sky clearly visible on portrait screens */
+  .scene-bg {
+    background: linear-gradient(
+      180deg,
+      #8cb8e0 0%,
+      #bed9f0 42%,
+      #d8e8f5 66%,
+      #7fa83b 86%,
+      #5f8527 100%
+    );
+  }
+
+  .scene-image {
+    background-size: contain;
+    background-position: center 44%;
+    transform: none;
+  }
+
+  .screen {
+    padding: 10px 10px calc(12px + env(safe-area-inset-bottom, 0px));
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  /* Compact header that fits 360px cleanly */
+  .act1-top,
+  .act2-top {
+    gap: 6px;
+    width: 100%;
+  }
+
+  .top-strip {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .top-left {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .brand {
+    font-size: 0.92rem;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 2px;
+    white-space: nowrap;
+  }
+
+  .brand-icon {
+    font-size: 1.05rem;
+  }
+
+  .story-prompt {
+    font-size: 1.02rem;
+    line-height: 1.28;
+    padding: 0 4px;
+  }
+
+  .chapter-caption {
+    font-size: 0.78rem;
+    line-height: 1.32;
+    padding: 0 4px;
+    max-width: 100%;
+  }
+
+  /* Keep center open for the tree and reserve room for bottom 3 rows */
+  .tree-gap {
+    min-height: 160px;
+  }
+
+  .act3-bottom {
+    padding-top: 54px; /* room for fixed #moodSwitcher row right above */
+  }
+
+  .bottom-dock {
+    width: calc(100% + 20px);
+    margin: 0 -10px;
+    gap: 8px;
+  }
+
+  /* Horizontally scrollable rows for mood, activity, and music pills */
+  .dock-row,
+  #moodSwitcher {
+    width: 100%;
+    max-width: 100vw;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 1px 10px;
+  }
+
+  .dock-row::-webkit-scrollbar,
+  #moodSwitcher::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Place Screen 2 mood switcher right above Activities at the bottom */
+  #moodSwitcher {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+    z-index: 20;
+    order: initial;
+    background: transparent;
+  }
+
+  /* Keep the single Surprise Me pill centered on Screen 1 */
+  .act1-bottom .dock-row:last-child {
+    justify-content: center;
+  }
+
+  .dock-pills {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .dock-label {
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.65rem;
+    text-align: left;
+    margin: 0 2px 0 0;
+  }
+
+  /* Minimum 44px tap targets on all interactive pills */
+  .glass-pill {
+    min-height: 44px;
+    padding: 0 13px;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  .btn-back,
+  .btn-mute {
+    padding: 0 11px;
+    font-size: 0.78rem;
+  }
+
+  .btn-surprise {
+    max-width: calc(100vw - 20px);
+    padding: 0 16px;
+    font-size: 0.82rem;
+  }
+
+  /* Avoid hover stickiness / sideways bleed on touch devices */
+  .glass-pill:hover {
+    transform: none;
+  }
+
+  /* Keep toast notification safely within 360px-430px viewport */
+  .toast-msg {
+    max-width: calc(100vw - 24px);
+    width: max-content;
+    text-align: center;
+    white-space: normal;
+    top: 108px;
+  }
+}
+
 /* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
   *,
